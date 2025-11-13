@@ -1,0 +1,50 @@
+<!--
+  Banner Planner - Embed Code for Publii Pages
+
+  Instructions:
+  1. Create a new Page in Publii
+  2. Switch to HTML view (click </> icon)
+  3. Paste this entire code
+  4. Update the origin URL in the script if self-hosting
+  5. Publish the page
+-->
+
+<div class="banner-tool-container" style="width: 100%; margin: 0 auto;">
+    <!-- Option 1: Embed from GitHub Pages (always up-to-date) -->
+    <iframe
+        id="banner-tool-iframe"
+        src="https://iancapstick.github.io/bannerapp/banner-tool.html"
+        width="100%"
+        height="800"
+        frameborder="0"
+        title="Banner Planner Tool"
+        loading="lazy"
+        style="border: none; min-height: 800px; display: block; width: 100%;">
+        <p>Your browser does not support iframes. <a href="https://iancapstick.github.io/bannerapp/banner-tool.html" target="_blank">Click here to open the Banner Planner</a>.</p>
+    </iframe>
+</div>
+
+<script>
+// Auto-resize iframe based on content
+window.addEventListener('message', function(e) {
+    // Security: Only accept messages from trusted origin
+    if (e.origin !== 'https://iancapstick.github.io') return;
+
+    if (e.data && e.data.type === 'bannerToolHeight') {
+        const iframe = document.getElementById('banner-tool-iframe');
+        if (iframe) {
+            iframe.style.height = (e.data.height + 20) + 'px';
+        }
+    }
+});
+</script>
+
+<!--
+  Alternative: Self-Hosted Version
+
+  If you're hosting banner-tool.html on your own site:
+  1. Copy banner-tool.html to your Publii output folder
+  2. Replace the iframe src above with: src="/banner-tool.html"
+  3. Update the origin check in the script to match your domain:
+     if (e.origin !== 'https://yoursite.com') return;
+-->
