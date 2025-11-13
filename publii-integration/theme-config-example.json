@@ -1,0 +1,37 @@
+{
+  "_comment": "Add this configuration to your Publii theme's config.json file",
+  "_comment2": "This enables the custom Banner Tool page template",
+  "_location": "Documents/Publii/sites/YOUR_SITE/input/themes/YOUR_THEME/config.json",
+
+  "postTemplates": [
+    {
+      "name": "page-banner-tool",
+      "label": "Banner Tool Page"
+    }
+  ],
+
+  "_instructions": [
+    "1. Open your theme's config.json file",
+    "2. Find the 'postTemplates' array",
+    "3. Add the object above to that array",
+    "4. Save the file",
+    "5. Restart Publii to see the new template option",
+    "6. When creating a page, you'll now see 'Banner Tool Page' in the template dropdown"
+  ],
+
+  "_full_example": {
+    "name": "your-theme-name",
+    "version": "1.0.0",
+    "author": "Your Name",
+    "postTemplates": [
+      {
+        "name": "default",
+        "label": "Default"
+      },
+      {
+        "name": "page-banner-tool",
+        "label": "Banner Tool Page"
+      }
+    ]
+  }
+}

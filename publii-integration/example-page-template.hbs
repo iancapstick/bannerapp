@@ -1,0 +1,151 @@
+{{!--
+    Banner Planner - Example Publii Page Template
+
+    This is an example Handlebars template for creating a custom page
+    that includes the Banner Planner tool.
+
+    Installation:
+    1. Copy this file to: Documents/Publii/sites/YOUR_SITE/input/themes/YOUR_THEME/
+    2. Rename to: page-banner-tool.hbs
+    3. Add to theme's config.json in the postTemplates array:
+       {
+         "name": "page-banner-tool",
+         "label": "Banner Tool Page"
+       }
+    4. Create a new page in Publii and select "Banner Tool Page" as the template
+
+    This template extends your theme's main layout and embeds the Banner Planner.
+--}}
+
+{{!-- Extend your theme's main layout --}}
+<!DOCTYPE html>
+<html lang="{{language}}">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{{title}} - {{@website.name}}</title>
+    <meta name="description" content="{{excerpt}}">
+
+    {{!-- Include your theme's head assets --}}
+    {{{head}}}
+
+    {{!-- Custom styles for the Banner Planner page --}}
+    <style>
+        .banner-tool-page {
+            max-width: 100%;
+            width: 100%;
+        }
+
+        .banner-tool-page .page__entry {
+            max-width: 100%;
+            padding: 0;
+        }
+
+        .banner-tool-container {
+            width: 100%;
+            margin: 0;
+        }
+
+        .banner-tool-container iframe {
+            width: 100%;
+            border: none;
+            display: block;
+            min-height: 800px;
+        }
+
+        @media (max-width: 768px) {
+            .banner-tool-container iframe {
+                min-height: 600px;
+            }
+        }
+    </style>
+</head>
+<body class="banner-tool-page">
+
+    {{!-- Include your theme's header/navigation --}}
+    {{{header}}}
+
+    <main>
+        <article class="page">
+            {{#if title}}
+            <header class="page__header">
+                <h1 class="page__title">{{title}}</h1>
+                {{#if excerpt}}
+                <div class="page__excerpt">
+                    {{excerpt}}
+                </div>
+                {{/if}}
+            </header>
+            {{/if}}
+
+            <div class="page__entry">
+                {{!-- Optional: Display custom page content above the tool --}}
+                {{#if text}}
+                <div class="page__intro">
+                    {{{text}}}
+                </div>
+                {{/if}}
+
+                {{!-- Embedded Banner Planner --}}
+                <div class="banner-tool-container">
+                    {{!-- Option 1: Embed from GitHub Pages (always updated) --}}
+                    <iframe
+                        id="banner-tool-iframe"
+                        src="https://iancapstick.github.io/bannerapp/banner-tool.html"
+                        width="100%"
+                        height="800"
+                        frameborder="0"
+                        title="Banner Planner Tool"
+                        loading="lazy">
+                        <p>Your browser does not support iframes.
+                           <a href="https://iancapstick.github.io/bannerapp/banner-tool.html"
+                              target="_blank">Click here to open the Banner Planner</a>.
+                        </p>
+                    </iframe>
+
+                    {{!-- Option 2: Self-hosted version
+                    <iframe
+                        id="banner-tool-iframe"
+                        src="{{@website.url}}/banner-tool.html"
+                        width="100%"
+                        height="800"
+                        frameborder="0"
+                        title="Banner Planner Tool"
+                        loading="lazy">
+                    </iframe>
+                    --}}
+                </div>
+            </div>
+        </article>
+    </main>
+
+    {{!-- Include your theme's footer --}}
+    {{{footer}}}
+
+    {{!-- Auto-resize script for iframe --}}
+    <script>
+    window.addEventListener('message', function(e) {
+        // Update origin based on your hosting choice
+        var allowedOrigins = [
+            'https://iancapstick.github.io',
+            '{{@website.url}}'
+        ];
+
+        if (allowedOrigins.indexOf(e.origin) === -1) return;
+
+        if (e.data && e.data.type === 'bannerToolHeight') {
+            var iframe = document.getElementById('banner-tool-iframe');
+            if (iframe) {
+                iframe.style.height = (e.data.height + 20) + 'px';
+            }
+        }
+    });
+    </script>
+
+    {{!-- Include your theme's scripts --}}
+    {{{scripts}}}
+
+</body>
+</html>

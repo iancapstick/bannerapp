@@ -36,6 +36,18 @@ This tool is free to use and modify. Created to support activists and community 
 
 Special thanks to our beta testers whose valuable feedback helped shape this tool into what it is today.
 
+## Publii Integration
+
+Want to add this tool to your Publii static site? Check out the **[publii-integration](./publii-integration/)** folder for:
+
+- 📚 Complete integration guide with multiple methods
+- 🚀 Quick start guide (get running in 5 minutes)
+- 💻 Ready-to-use embed code
+- 🎨 Custom CSS for Publii themes
+- 📄 Example page template
+
+**Quick Start**: See [publii-integration/QUICKSTART.md](./publii-integration/QUICKSTART.md)
+
 ## Embedding the Tool
 
 To embed this tool in your website, use:
